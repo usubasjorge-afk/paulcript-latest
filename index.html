@@ -12,12 +12,10 @@ html,body{margin:0;background:transparent;color:#f7f3ff;font-family:Inter,Arial,
 .wrap{padding:4px 2px 8px}
 .head{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;margin:0 0 18px}
 h2{margin:0;font-size:clamp(26px,3vw,40px);font-weight:900;letter-spacing:-.025em}
-.all{color:#52e2ff;font-weight:700;font-size:14px;text-decoration:none;white-space:nowrap}
-.all:hover{text-decoration:underline}
+.all{color:#b3abcc;font-weight:700;font-size:14px;white-space:nowrap}
 .row{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:16px}
-.card{background:#12101f;border:1px solid rgba(247,243,255,.08);border-radius:14px;overflow:hidden;display:flex;flex-direction:column;text-decoration:none;color:#f7f3ff;transition:transform .18s ease,border-color .18s ease}
-.card:hover{transform:translateY(-2px);border-color:rgba(82,226,255,.55)}
-.card:focus-visible{outline:3px solid #52e2ff;outline-offset:3px}
+.card{background:#12101f;border:1px solid rgba(247,243,255,.08);border-radius:14px;overflow:hidden;display:flex;flex-direction:column;color:#f7f3ff;transition:border-color .18s ease}
+.card:hover{border-color:rgba(82,226,255,.4)}
 .pic{position:relative;aspect-ratio:16/9;overflow:hidden;background:#0c0918}
 .pic img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .35s ease}
 .card:hover .pic img{transform:scale(1.03)}
@@ -27,7 +25,6 @@ h2{margin:0;font-size:clamp(26px,3vw,40px);font-weight:900;letter-spacing:-.025e
 .name{margin:0;font-size:15px;font-weight:800;line-height:1.25;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .foot{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:auto}
 .price{font-size:20px;font-weight:900;font-variant-numeric:tabular-nums}
-.go{font-size:13px;font-weight:800;color:#0f172a;background:#52e2ff;border-radius:8px;padding:9px 12px;white-space:nowrap}
 .msg{color:#b3abcc;font-size:15px}
 .skel{background:#12101f;border-radius:14px;height:250px;animation:pulse 1.4s ease-in-out infinite}
 @keyframes pulse{50%{opacity:.5}}
@@ -39,7 +36,7 @@ h2{margin:0;font-size:clamp(26px,3vw,40px);font-weight:900;letter-spacing:-.025e
 <div class="wrap">
   <div class="head">
     <h2>Latest releases</h2>
-    <a class="all" href="https://paulcript.tebex.store/category/3494783" target="_top">See all peds →</a>
+    <span class="all">Fresh from the workshop</span>
   </div>
   <div class="row" id="row" aria-live="polite">
     <div class="skel"></div><div class="skel"></div><div class="skel"></div><div class="skel"></div><div class="skel"></div>
@@ -48,7 +45,6 @@ h2{margin:0;font-size:clamp(26px,3vw,40px);font-weight:900;letter-spacing:-.025e
 <script>
 (function () {
   var TOKEN = '157yk-082d1b2edf03d8c80ac24fb74c8b952921c01000';
-  var STORE = 'https://paulcript.tebex.store';
   var COUNT = 5;
   var row = document.getElementById('row');
 
@@ -80,7 +76,7 @@ h2{margin:0;font-size:clamp(26px,3vw,40px);font-weight:900;letter-spacing:-.025e
       row.textContent = '';
       if (!list.length) { row.appendChild(el('p', 'msg', 'New releases are on the way.')); return; }
       list.forEach(function (p, i) {
-        var a = el('a', 'card'); a.href = STORE + '/package/' + p.id; a.target = '_top';
+        var a = el('article', 'card');
         var pic = el('div', 'pic');
         if (p.image) { var img = el('img'); img.src = p.image; img.alt = cleanName(p.name); img.loading = 'lazy'; pic.appendChild(img); }
         pic.appendChild(el('span', 'tag' + (i === 0 ? ' new' : ''), i === 0 ? 'NEW' : String(p._cat || '').toUpperCase()));
@@ -88,16 +84,13 @@ h2{margin:0;font-size:clamp(26px,3vw,40px);font-weight:900;letter-spacing:-.025e
         body.appendChild(el('h3', 'name', cleanName(p.name)));
         var foot = el('div', 'foot');
         foot.appendChild(el('span', 'price', price(p)));
-        foot.appendChild(el('span', 'go', 'View'));
         body.appendChild(foot);
         a.appendChild(pic); a.appendChild(body); row.appendChild(a);
       });
     })
     .catch(function () {
       row.textContent = '';
-      var p = el('p', 'msg', 'Could not load the latest releases. ');
-      var l = el('a', 'all', 'Browse the store →'); l.href = STORE + '/category/3494783'; l.target = '_top';
-      p.appendChild(l); row.appendChild(p);
+      row.appendChild(el('p', 'msg', 'New releases are listed in the collections above.'));
     });
 })();
 </script>
