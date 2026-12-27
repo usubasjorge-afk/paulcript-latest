@@ -14,8 +14,9 @@ html,body{margin:0;background:transparent;color:#f7f3ff;font-family:Inter,Arial,
 h2{margin:0;font-size:clamp(26px,3vw,40px);font-weight:900;letter-spacing:-.025em}
 .all{color:#b3abcc;font-weight:700;font-size:14px;white-space:nowrap}
 .row{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:16px}
-.card{background:#12101f;border:1px solid rgba(247,243,255,.08);border-radius:14px;overflow:hidden;display:flex;flex-direction:column;color:#f7f3ff;transition:border-color .18s ease}
+.card{background:#12101f;border:1px solid rgba(247,243,255,.08);border-radius:14px;overflow:hidden;display:flex;flex-direction:column;color:#f7f3ff;text-decoration:none;cursor:pointer;transition:border-color .18s ease}
 .card:hover{border-color:rgba(82,226,255,.4)}
+.card:focus-visible{outline:3px solid #52e2ff;outline-offset:3px}
 .pic{position:relative;aspect-ratio:16/9;overflow:hidden;background:#0c0918}
 .pic img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .35s ease}
 .card:hover .pic img{transform:scale(1.03)}
@@ -76,7 +77,12 @@ h2{margin:0;font-size:clamp(26px,3vw,40px);font-weight:900;letter-spacing:-.025e
       row.textContent = '';
       if (!list.length) { row.appendChild(el('p', 'msg', 'New releases are on the way.')); return; }
       list.forEach(function (p, i) {
-        var a = el('article', 'card');
+        var packageId = Number(p.id);
+        if (!Number.isSafeInteger(packageId) || packageId < 1) return;
+        var a = el('a', 'card');
+        a.href = 'https://paulcript.tebex.store/package/' + packageId;
+        a.target = '_top';
+        a.setAttribute('aria-label', 'View ' + cleanName(p.name));
         var pic = el('div', 'pic');
         if (p.image) { var img = el('img'); img.src = p.image; img.alt = cleanName(p.name); img.loading = 'lazy'; pic.appendChild(img); }
         pic.appendChild(el('span', 'tag' + (i === 0 ? ' new' : ''), i === 0 ? 'NEW' : String(p._cat || '').toUpperCase()));
